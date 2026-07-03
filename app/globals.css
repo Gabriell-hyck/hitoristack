@@ -1,3 +1,4 @@
+cat > app/globals.css << 'EOF'
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -25,7 +26,6 @@
     --ring: 340 82% 85%;
     --radius: 0.5rem;
   }
-
   .dark {
     --background: 340 30% 8%;
     --foreground: 340 10% 95%;
@@ -48,12 +48,8 @@
     --ring: 340 70% 60%;
   }
 }
-
 @layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
 }
+EOF

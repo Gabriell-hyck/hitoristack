@@ -1,105 +1,55 @@
+cat > app/admin/page.tsx << 'EOF'
 'use client'
-
-import { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { 
-  Plus, 
-  Edit, 
-  Trash2, 
-  Eye, 
-  Search,
-  Calendar,
-  Heart
-} from 'lucide-react'
-
-interface BlogPost {
-  id: string
-  title: string
-  excerpt: string
-  date: string
-  status: 'published' | 'draft'
-  likes: number
-}
-
-const mockPosts: BlogPost[] = [
-  {
-    id: '1',
-    title: 'Getting Started with Next.js 14',
-    excerpt: 'Learn the new features and how to build blazing fast apps...',
-    date: '2026-06-15',
-    status: 'published',
-    likes: 42
-  },
-  {
-    id: '2',
-    title: 'Mastering Tailwind CSS',
-    excerpt: 'Advanced techniques and best practices...',
-    date: '2026-06-12',
-    status: 'published',
-    likes: 38
-  },
-  {
-    id: '3',
-    title: 'Building Interactive UIs with Framer Motion',
-    excerpt: 'Create smooth animations and delightful experiences...',
-    date: '2026-06-10',
-    status: 'draft',
-    likes: 0
-  },
-]
-
-export default function AdminPosts() {
-  const [posts, setPosts] = useState<BlogPost[]>(mockPosts)
-  const [search, setSearch] = useState('')
-
-  const filteredPosts = posts.filter(post => 
-    post.title.toLowerCase().includes(search.toLowerCase())
-  )
-
-  const deletePost = (id: string) => {
-    setPosts(posts.filter(post => post.id !== id))
-  }
-
+import { FileText, Users, GitBranch, Star, TrendingUp, Activity } from 'lucide-react'
+export default function AdminOverview() {
+  const stats = [
+    { label: 'Total Posts', value: '12', icon: FileText, trend: '+2 this month' },
+    { label: 'GitHub Repos', value: '42', icon: GitBranch, trend: 'Active' },
+    { label: 'Total Stars', value: '128', icon: Star, trend: '+15 this month' },
+    { label: 'Followers', value: '89', icon: Users, trend: '+3 this month' },
+  ]
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="Search posts..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
-          />
-        </div>
-        <Button className="gap-2 bg-pink-500 hover:bg-pink-600 text-white">
-          <Plus className="h-4 w-4" /> New Post
-        </Button>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <Card key={stat.label}>
+            <CardHeader className="flex flex-row items-center justify-between pb-2">
+              <CardTitle className="text-sm font-medium">{stat.label}</CardTitle>
+              <stat.icon className="h-4 w-4 text-pink-500" />
+            </CardHeader>
+            <CardContent><div className="text-2xl font-bold">{stat.value}</div><p className="text-xs text-muted-foreground">{stat.trend}</p></CardContent>
+          </Card>
+        ))}
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">All Posts ({filteredPosts.length})</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {filteredPosts.map((post) => (
-              <div 
-                key={post.id} 
-                className="flex flex-col gap-3 rounded-lg border p-4 transition-colors hover:bg-pink-50 dark:hover:bg-pink-900/10 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="flex-1">
-                  <div className="flex items-center gap-3">
-                    <h3 className="font-medium">{post.title}</h3>
-                    <span className={cn(
-                      'rounded-full px-2 py-0.5 text-xs font-medium',
-                      post.status === 'published' 
-                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                        : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
-                    )}>
-                      {post.status}
-                    </span>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card><CardHeader><CardTitle className="text-base flex items-center gap-2"><Activity className="h-4 w-4 text-pink-500" /> Recent Activity</CardTitle></CardHeader>
+          <CardContent>
+            {[1,2,3,4].map((i) => (
+              <div key={i} className="flex items-center gap-3 border-b pb-3 last:border-0">
+                <div className="rounded-full bg-pink-100 p-2 dark:bg-pink-900/30"><GitBranch className="h-4 w-4 text-pink-500" /></div>
+                <div className="flex-1"><p className="text-sm">Updated repository: project-{i}</p><p className="text-xs text-muted-foreground">2 hours ago</p></div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+        <Card><CardHeader><CardTitle className="text-base flex items-center gap-2"><TrendingUp className="h-4 w-4 text-pink-500" /> Top Languages</CardTitle></CardHeader>
+          <CardContent>
+            {[['TypeScript',15],['JavaScript',12],['Python',8],['Go',4],['Rust',3]].map(([lang, count]) => (
+              <div key={lang} className="flex items-center justify-between">
+                <span className="text-sm font-medium">{lang}</span>
+                <div className="flex items-center gap-2">
+                  <div className="h-2 w-32 rounded-full bg-pink-100 dark:bg-pink-900/30">
+                    <div className="h-full rounded-full bg-pink-500" style={{ width: `${(Number(count)/42)*100}%` }} />
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted-fore
+                  <span className="text-sm text-muted-foreground">{count}</span>
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  )
+}
+EOF
