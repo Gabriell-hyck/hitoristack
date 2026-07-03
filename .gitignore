@@ -31,11 +31,37 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
+.env*.local
+.env
 
 # vercel
 .vercel
 
-# typescript
+# typescripty
 *.tsbuildinfo
 next-env.d.ts
+
+#IDE
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+#termuc
+.termux/
+
+#temporary file
+*.tmp 
+*.temp 
+
+#logs
+
+logs/
+*.logs
+
+#osfile
+Thumbs.db 
+Desktop.ini 
+EOF 
